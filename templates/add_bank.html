@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>Super Admin Dashboard</title>
+    <meta content="width=device-width, initial-scale=1.0, shrink-to-fit=no" name="viewport" />
+    <link rel="icon" href="static/assets/img/kaiadmin/favicon.ico" type="image/x-icon" />
+
+    <script src="static/assets/js/plugin/webfont/webfont.min.js"></script>
+    <script>
+        WebFont.load({
+            google: { families: ["Public Sans:300,400,500,600,700"] },
+            custom: {
+                families: [
+                    "Font Awesome 5 Solid",
+                    "Font Awesome 5 Regular",
+                    "Font Awesome 5 Brands",
+                    "simple-line-icons",
+                ],
+                urls: ["static/assets/css/fonts.min.css"],
+            },
+            active: function () {
+                sessionStorage.fonts = true;
+            },
+        });
+    </script>
+
+    <link rel="stylesheet" href="static/assets/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="static/assets/css/plugins.min.css" />
+    <link rel="stylesheet" href="static/assets/css/kaiadmin.min.css" />
+    <link rel="stylesheet" href="static/assets/css/demo.css" />
+
+    <style>
+        body.modal-open .sidebar,
+        body.modal-open .main-panel {
+            filter: blur(5px);
+            transition: filter 0.3s ease;
+            pointer-events: none;
+        }
+
+        .modal {
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        .modal-backdrop {
+            background-color: rgba(0, 0, 0, 0.5) !important;
+            z-index: 1040 !important;
+        }
+
+        .modal {
+            z-index: 1050 !important;
+        }
+
+        .modal-dialog-centered {
+            display: flex;
+            align-items: center;
+            min-height: calc(100% - 1rem);
+        }
+
+        .form-label {
+            font-size: 0.85rem;
+            margin-bottom: 0.4rem;
+        }
+
+        /* Highlight invalid fields */
+        .was-validated .form-control:invalid {
+            border-color: #dc3545;
+        }
+        .was-validated .form-control:valid {
+            border-color: #28a745;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrapper">
+        <div class="sidebar" data-background-color="dark">
+            <div class="sidebar-logo">
+                <div class="logo-header" data-background-color="dark">
+                    <a href="dashboard" class="logo navbar-brand">
+                        <span style="font-weight: bold; font-size: 1.5rem; color: #fff;margin-left:10px;">Super Admin</span>
+                    </a>
+                    <div class="nav-toggle">
+                        <button class="btn btn-toggle toggle-sidebar"><i class="gg-menu-right"></i></button>
+                        <button class="btn btn-toggle sidenav-toggler"><i class="gg-menu-left"></i></button>
+                    </div>
+                    <button class="topbar-toggler more"><i class="gg-more-vertical-alt"></i></button>
+                </div>
+            </div>
+            <div class="sidebar-wrapper scrollbar scrollbar-inner">
+                <div class="sidebar-content">
+                    <ul class="nav nav-secondary">
+                        <li class="nav-item">
+                            <a href="{% url 'dashboard' %}">
+                                <i class="fas fa-home"></i>
+                                <p>Dashboard</p>
+                            </a>
+                        </li>
+                        <li class="nav-section">
+                            <span class="sidebar-mini-icon"><i class="fa fa-ellipsis-h"></i></span>
+                            <h4 class="text-section">Modules</h4>
+                        </li>
+                        <li class="nav-item active">
+                            <a href="{% url 'add_bank' %}">
+                                <i class="fas fa-university"></i>
+                                <p>Banks</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="">
+                                <i class="fas fa-building"></i>
+                                <p>Organizations</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="">
+                                <i class="fas fa-store"></i>
+                                <p>Vendors</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a data-bs-toggle="collapse" href="#">
+                                <i class="fas fa-exchange-alt"></i>
+                                <p>Transactions</p>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="main-panel">
+            <div class="main-header">
+                <div class="main-header-logo">
+                    <div class="logo-header" data-background-color="dark">
+                        <div class="nav-toggle">
+                            <button class="btn btn-toggle toggle-sidebar"><i class="gg-menu-right"></i></button>
+                            <button class="btn btn-toggle sidenav-toggler"><i class="gg-menu-left"></i></button>
+                        </div>
+                        <button class="topbar-toggler more"><i class="gg-more-vertical-alt"></i></button>
+                    </div>
+                </div>
+                <nav class="navbar navbar-header navbar-header-transparent navbar-expand-lg border-bottom">
+                    <div class="container-fluid">
+                        <nav class="navbar navbar-header-left navbar-expand-lg navbar-form nav-search p-0 d-none d-lg-flex">
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <button type="submit" class="btn btn-search pe-1"><i class="fa fa-search search-icon"></i></button>
+                                </div>
+                                <input type="text" id="tableSearch" placeholder="Search banks..." class="form-control" />
+                            </div>
+                        </nav>
+                        <ul class="navbar-nav topbar-nav ms-md-auto align-items-center">
+                            <li class="nav-item topbar-user dropdown hidden-caret">
+                                <a class="dropdown-toggle profile-pic" data-bs-toggle="dropdown" href="#" aria-expanded="false">
+                                    <div class="avatar-sm">
+                                        <img src="static/assets/img/super-admin-logo.png" alt="..." class="avatar-img rounded-circle" />
+                                    </div>
+                                    <span class="profile-username">
+                                        <span class="op-7">Hi,</span>
+                                        <span class="fw-bold">Super Admin</span>
+                                    </span>
+                                </a>
+                                <ul class="dropdown-menu dropdown-user animated fadeIn">
+                                    <div class="dropdown-user-scroll scrollbar-outer">
+                                        <li>
+                                            <div class="user-box">
+                                                <div class="avatar-lg">
+                                                    <img src="static/assets/img/super-admin-logo.png" alt="image profile" class="avatar-img rounded" />
+                                                </div>
+                                                <div class="u-text">
+                                                    <h4>Super Admin</h4>
+                                                    <p class="text-muted">Super Admin Login</p>
+                                                </div>
+                                            </div>
+                                        </li>
+                                        <li>
+                                            <div class="dropdown-divider"></div>
+                                            <a class="dropdown-item" href="{% url 'logout' %}">Logout</a>
+                                        </li>
+                                    </div>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+
+            <div class="container">
+                <div class="page-inner">
+                    <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row pt-2 pb-4">
+                        <div>
+                            <h3 class="fw-bold mb-3">Bank Management</h3>
+                            <h6 class="op-7 mb-2">Monitor and manage institutional partners</h6>
+                        </div>
+                        <div class="ms-md-auto py-2 py-md-0">
+                            <button class="btn btn-primary btn-round" data-bs-toggle="modal" data-bs-target="#addBankModal">
+                                <i class="fa fa-plus"></i> Add New Bank
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="card card-round">
+                                <div class="card-header">
+                                    <h4 class="card-title">Bank Directory</h4>
+                                </div>
+                                <div class="card-body">
+                                    <div class="table-responsive">
+                                        <table class="table table-head-bg-primary mt-4">
+                                            <thead>
+                                                <tr>
+                                                    <th>Bank ID</th>
+                                                    <th>Bank Name</th>
+                                                    <th>Swift/Code</th>
+                                                    <th>Username</th>
+                                                    <th>Password</th>
+                                                    <th class="text-center">Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                {% for bank in banks %}
+                                                <tr>
+                                                    <td>{{ bank.bank_id }}</td>
+                                                    <td>{{ bank.bank_name }}</td>
+                                                    <td>{{ bank.bank_code }}</td>
+                                                    <td>{{ bank.bank_username }}</td>
+                                                    <td>{{ bank.bank_password }}</td>
+                                                    <td class="text-center">
+                                                        <button class="btn btn-link btn-primary btn-lg"
+                                                            onclick="openEditModal('{{ bank.id }}', '{{ bank.bank_name }}', '{{ bank.bank_code }}', '{{ bank.bank_email }}', '{{ bank.bank_contact }}', '{{ bank.bank_address }}','{{ bank.bank_username }}', '{{ bank.bank_password }}')">
+                                                            <i class="fa fa-edit"></i>
+                                                        </button>
+                                                        <button class="btn btn-link btn-danger" onclick="confirmDelete('{{ bank.id }}')">
+                                                            <i class="fa fa-times"></i>
+                                                        </button>
+                                                    </td>
+                                                </tr>
+                                                {% empty %}
+                                                <tr>
+                                                    <td colspan="6" class="text-center">No banks registered yet.</td>
+                                                </tr>
+                                                {% endfor %}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="editBankModal" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+            <div class="modal-content shadow-lg border-0">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title fw-bold">Edit Bank Details</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="editBankForm" method="POST" class="needs-validation" novalidate>
+                    {% csrf_token %}
+                    <div class="modal-body p-4">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Bank Name (Letters Only)</label>
+                                <input type="text" id="edit_bank_name" name="bank_name" class="form-control validate-alpha" pattern="[A-Za-z\s]+" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Bank Code</label>
+                                <input type="text" id="edit_bank_code" name="bank_code" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Bank Email</label>
+                                <input type="email" id="edit_bank_email" name="bank_email" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Bank Contact (10 Digits)</label>
+                                <input type="text" id="edit_bank_contact" name="bank_contact" class="form-control validate-numeric" maxlength="10" pattern="\d{10}" required>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-bold">Bank Address</label>
+                                <textarea id="edit_bank_address" name="bank_address" class="form-control" rows="2" required></textarea>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Username</label>
+                                <input type="text" id="edit_bank_username" name="bank_username" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Password (Update password)</label>
+                                <input type="password" id="edit_bank_password" name="bank_password" class="form-control" placeholder="Leave blank to keep current">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-success">Update Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="addBankModal" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+            <div class="modal-content shadow-lg border-0">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title fw-bold">Register New Bank</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="addBankForm" method="POST" action="{% url 'add_bank' %}" class="needs-validation" novalidate>
+                    {% csrf_token %}
+                    <div class="modal-body p-4">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Bank ID (Numbers Only) <span class="text-danger">*</span></label>
+                                <input type="text" id="id_bank_id" name="bank_id" class="form-control validate-numeric" placeholder="e.g. 101" pattern="\d+" required>
+                                <small id="bank_id_help" class="text-danger"></small>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Bank Name (Letters Only) <span class="text-danger">*</span></label>
+                                <input type="text" id="id_bank_name" name="bank_name" class="form-control validate-alpha" placeholder="Enter Bank Name" pattern="[A-Za-z\s]+" required>
+                                <small id="bank_name_help" class="text-danger"></small>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Bank Code <span class="text-danger">*</span></label>
+                                <input type="text" id="id_bank_code" name="bank_code" class="form-control" placeholder="SWIFT/IFSC" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Bank Email <span class="text-danger">*</span></label>
+                                <input type="email" id="id_bank_email" name="bank_email" class="form-control" placeholder="admin@bank.com" required>
+                                <small id="bank_email_help" class="text-danger"></small>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Bank Contact (10 Digits) <span class="text-danger">*</span></label>
+                                <input type="text" id="id_bank_contact" name="bank_contact" class="form-control validate-numeric" placeholder="Enter 10 digits" required maxlength="10" pattern="\d{10}">
+                                <small id="bank_contact_help" class="text-danger"></small>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Bank Address <span class="text-danger">*</span></label>
+                                <textarea name="bank_address" class="form-control" rows="1" placeholder="Street, City, Country" required></textarea>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Login Username <span class="text-danger">*</span></label>
+                                <input type="text" name="bank_username" class="form-control" placeholder="bank_admin_01" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Login Password <span class="text-danger">*</span></label>
+                                <input type="password" name="bank_password" class="form-control" placeholder="••••••••" minlength="6" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-top-0">
+                        <button type="button" class="btn btn-secondary fw-bold px-4" data-bs-dismiss="modal">Discard</button>
+                        <button type="submit" id="saveBtn" class="btn btn-primary fw-bold px-4">Save Bank Details</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="static/assets/js/core/jquery-3.7.1.min.js"></script>
+    <script src="static/assets/js/core/popper.min.js"></script>
+    <script src="static/assets/js/core/bootstrap.min.js"></script>
+    <script src="static/assets/js/plugin/jquery-scrollbar/jquery.scrollbar.min.js"></script>
+    <script src="static/assets/js/kaiadmin.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        function openEditModal(id, name, code, email, contact, address, username, password) {
+            $('#editBankForm').attr('action', '/bank/edit/' + id);
+            $('#edit_bank_name').val(name);
+            $('#edit_bank_code').val(code);
+            $('#edit_bank_email').val(email);
+            $('#edit_bank_contact').val(contact);
+            $('#edit_bank_address').val(address);
+            $('#edit_bank_username').val(username);
+            $('#edit_bank_password').val('');
+            $('#editBankModal').modal('show');
+        }
+
+        function confirmDelete(id) {
+            Swal.fire({
+                title: 'Are you sure?',
+                text: "This bank record will be permanently deleted!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Yes, delete it!'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    window.location.href = "/bank/delete/" + id;
+                }
+            })
+        }
+
+        $(document).ready(function () {
+            // --- INPUT RESTRICTION LOGIC ---
+
+            // Block non-numbers
+            $(document).on('keypress', '.validate-numeric', function(e) {
+                if (e.which < 48 || e.which > 57) return false;
+            });
+
+            // Block non-letters (allow space)
+            $(document).on('keypress', '.validate-alpha', function(e) {
+                var keyCode = e.keyCode || e.which;
+                if (!((keyCode >= 65 && keyCode <= 90) || (keyCode >= 97 && keyCode <= 122) || keyCode == 32)) {
+                    return false;
+                }
+            });
+
+            // Clean pasted data
+            $(document).on('input', '.validate-numeric', function() {
+                this.value = this.value.replace(/[^0-9]/g, '');
+            });
+            $(document).on('input', '.validate-alpha', function() {
+                this.value = this.value.replace(/[^a-zA-Z\s]/g, '');
+            });
+
+            // --- FORM VALIDATION FEEDBACK ---
+            var forms = document.querySelectorAll('.needs-validation');
+            Array.prototype.slice.call(forms).forEach(function (form) {
+                form.addEventListener('submit', function (event) {
+                    if (!form.checkValidity()) {
+                        event.preventDefault();
+                        event.stopPropagation();
+                    }
+                    form.classList.add('was-validated');
+                }, false);
+            });
+
+            // --- SEARCH LOGIC ---
+            $("#tableSearch").on("keyup", function () {
+                var value = $(this).val().toLowerCase();
+                $("table tbody tr").filter(function () {
+                    if ($(this).find("td").length > 1) {
+                        $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1);
+                    }
+                });
+            });
+
+            {% if messages %}
+            {% for message in messages %}
+            Swal.fire({
+                icon: "{% if message.tags == 'success' %}success{% elif message.tags == 'error' %}error{% else %}warning{% endif %}",
+                title: "{{ message.tags|title }}",
+                text: "{{ message }}",
+                confirmButtonColor: '#1a2035'
+            });
+            {% endfor %}
+            {% endif %}
+        });
+    </script>
+</body>
+
+</html>

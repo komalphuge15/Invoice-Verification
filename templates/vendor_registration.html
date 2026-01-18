@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html class="no-js" lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="x-ua-compatible" content="ie=edge" />
+  <title>Vendor Registration | Invoice Verification</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <link rel="stylesheet" href="static/websiteassets/css/bootstrap-5.0.0-beta1.min.css" />
+  <link rel="stylesheet" href="static/websiteassets/css/LineIcons.2.0.css" />
+  <link rel="stylesheet" href="static/websiteassets/css/animate.css" />
+  <link rel="stylesheet" href="static/websiteassets/css/lindy-uikit.css" />
+
+  <style>
+    /* Force full screen and no scroll */
+    html,
+    body {
+      height: 100%;
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    .hero-section-wrapper-5 {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .hero-style-5 {
+      flex-grow: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 0 !important;
+      margin: 0 !important;
+    }
+
+    .header-6 {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: transparent;
+    }
+
+    .register-card {
+      background: rgba(255, 255, 255, 0.98);
+      padding: 35px 50px;
+      border-radius: 20px;
+      box-shadow: 0px 20px 50px rgba(0, 0, 0, 0.2);
+      width: 100%;
+      max-width: 1100px;
+      margin: 80px auto 20px auto;
+    }
+
+    .card-logo {
+      text-align: center;
+      margin-bottom: 15px;
+    }
+
+    .card-logo img {
+      max-width: 150px;
+      height: auto;
+    }
+
+    .section-title {
+      margin-bottom: 10px !important;
+    }
+
+    .section-title h3 {
+      font-size: 28px;
+      font-weight: 800;
+      color: #333;
+    }
+
+    .form-input-box {
+      margin-bottom: 5px;
+      position: relative;
+    }
+
+    .form-input-box label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: #333;
+      font-size: 14px;
+    }
+
+    .form-input-box input {
+      width: 100%;
+      padding: 10px 20px;
+      border: 1px solid #e2e2e2;
+      border-radius: 50px;
+      outline: none;
+      transition: 0.3s;
+      font-size: 14px;
+    }
+
+    .form-input-box input:focus {
+      border-color: #5856d6;
+      box-shadow: 0 0 10px rgba(88, 86, 214, 0.1);
+    }
+
+    /* Error Message Styling */
+    .error-text {
+      color: #ff3b3b;
+      font-size: 11px;
+      font-weight: 600;
+      margin-top: 4px;
+      display: block;
+      height: 12px;
+    }
+
+    .input-group {
+      position: relative;
+      display: flex;
+      width: 100%;
+    }
+
+    .verify-btn {
+      position: absolute;
+      right: 5px;
+      top: 5px;
+      border-radius: 50px !important;
+      padding: 5px 15px !important;
+      font-size: 12px !important;
+      background: #5856d6;
+      color: #fff;
+      border: none;
+      z-index: 10;
+    }
+
+    .register-btn {
+      width: 100%;
+      display: block;
+      text-align: center;
+      padding: 12px !important;
+      font-weight: 600;
+      margin-top: 10px;
+      font-size: 16px;
+    }
+
+    .already-registered {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 14px;
+      color: #666;
+    }
+
+    .already-registered a {
+      color: #5856d6;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    #gst_status {
+      font-size: 11px;
+    }
+
+    hr {
+      margin: 20px 0;
+      opacity: 0.1;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="preloader">
+    <div class="loader">
+      <div class="spinner">
+        <div class="spinner-container">
+          <div class="spinner-rotator">
+            <div class="spinner-left">
+              <div class="spinner-circle"></div>
+            </div>
+            <div class="spinner-right">
+              <div class="spinner-circle"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="home" class="hero-section-wrapper-5">
+    <header class="header header-6">
+      <div class="navbar-area">
+        <div class="container">
+          <div class="row align-items-center">
+            <div class="col-lg-12">
+              <nav class="navbar navbar-expand-lg">
+                <a class="navbar-brand" href="/">
+                  <img src="static/websiteassets/img/invoicelogo.png" alt="Logo" />
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                  data-bs-target="#navbarSupportedContent6">
+                  <span class="toggler-icon"></span>
+                  <span class="toggler-icon"></span>
+                  <span class="toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse sub-menu-bar" id="navbarSupportedContent6">
+                  <ul id="nav6" class="navbar-nav ms-auto">
+                    <li class="nav-item"><a href="/">Home</a></li>
+                    <li class="nav-item"><a href="organization_registration">Organization</a></li>
+                    <li class="nav-item"><a href="vendor_registration">Vendor</a></li>
+                    <li class="nav-item"><a href="system_login">Bank</a></li>
+                    <li class="nav-item"><a href="system_login">Auditor</a></li>
+                    <li class="nav-item"><a href="system_login">Super-Admin</a></li>
+                  </ul>
+                </div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="hero-section hero-style-5 img-bg"
+      style="background-image: url('static/websiteassets/img/hero/hero-5/hero-bg.svg');">
+      <div class="container">
+        <div class="row justify-content-center">
+
+          <div class="col-lg-12">
+            <div class="register-card wow zoomIn" data-wow-delay=".2s">
+
+              <div class="card-logo">
+                <img src="static/websiteassets/img/invoicelogo.png" alt="Logo">
+              </div>
+
+              <div class="section-title text-center">
+                <h3 class="mb-5">Vendor Registration Portal</h3>
+              </div>
+
+              <form action="" method="POST" id="registrationForm">
+                {% csrf_token %}
+
+                <div class="row">
+                  <div class="col-md-4">
+                    <div class="form-input-box">
+                      <label>GST Number</label>
+                      <div class="input-group">
+                        <input type="text" name="vendor_gstno" id="gst_input" placeholder="15-Digit GSTIN" required
+                          maxlength="15">
+                        <button type="button" id="verify_gst_btn" class="verify-btn">Verify</button>
+                      </div>
+                      <span id="gst_status" class="error-text"></span>
+                    </div>
+                  </div>
+
+                  <div class="col-md-4">
+                    <div class="form-input-box">
+                      <label>Vendor Name</label>
+                      <input type="text" name="vendor_name" id="vendor_name" placeholder="Business Name" required>
+                      <span class="error-text"></span>
+                    </div>
+                  </div>
+                  <div class="col-md-4">
+                    <div class="form-input-box">
+                      <label>Email Address</label>
+                      <input type="email" name="vendor_email" id="vendor_email" placeholder="Email" required>
+                      <span class="error-text"></span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-4">
+                    <div class="form-input-box">
+                      <label>Contact Number</label>
+                      <input type="text" name="vendor_contactno" id="vendor_contactno" placeholder="10 Digit Number"
+                        required maxlength="10">
+                      <span class="error-text"></span>
+                    </div>
+                  </div>
+                  <div class="col-md-4">
+                    <div class="form-input-box">
+                      <label>Bank Account No</label>
+                      <input type="text" name="vendor_bankaccno" id="vendor_bankaccno" placeholder="9-18 Digits"
+                        required maxlength="18">
+                      <span class="error-text"></span>
+                    </div>
+                  </div>
+                  <div class="col-md-4">
+                    <div class="form-input-box">
+                      <label>IFSC Code</label>
+                      <input type="text" name="vendor_ifsccode" id="vendor_ifsccode"
+                        placeholder="11 Digits (e.g. SBIN0001234)" required maxlength="11">
+                      <span class="error-text"></span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-4">
+                    <div class="form-input-box">
+                      <label>Office Address</label>
+                      <input type="text" name="vendor_address" id="vendor_address" placeholder="Full Address" required>
+                      <span class="error-text"></span>
+                    </div>
+                  </div>
+                  <div class="col-md-4">
+                    <div class="form-input-box">
+                      <label>Username</label>
+                      <input type="text" name="vendor_username" id="vendor_username" placeholder="Choose Username"
+                        required>
+                      <span class="error-text"></span>
+                    </div>
+                  </div>
+                  <div class="col-md-4">
+                    <div class="form-input-box">
+                      <label>Password</label>
+                      <input type="password" name="vendor_password" id="vendor_password" placeholder="Min 8 characters"
+                        required minlength="8">
+                      <span class="error-text"></span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row justify-content-center">
+                  <div class="col-md-4">
+                    <button type="submit" class="button button-lg radius-50 register-btn">
+                      Register Account <i class="lni lni-chevron-right"></i>
+                    </button>
+                    <p class="already-registered">
+                      Already registered? <a href="/system_login">Log In</a>
+                    </p>
+                  </div>
+                </div>
+              </form>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="static/websiteassets/js/bootstrap-5.0.0-beta1.min.js"></script>
+  <script src="static/websiteassets/js/wow.min.js"></script>
+  <script src="static/websiteassets/js/main.js"></script>
+  <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+
+  <script>
+    $(document).ready(function () {
+
+      // --- 1. Real-time Input Restrictions ---
+
+      // Contact: Only 10 digits
+      $('#vendor_contactno').on('input', function () {
+        this.value = this.value.replace(/[^0-9]/g, '');
+        if (this.value.length > 0 && this.value.length < 10) {
+          $(this).siblings('.error-text').text("Must be 10 digits");
+        } else {
+          $(this).siblings('.error-text').text("");
+        }
+      });
+
+      // Bank Account: Only digits, 9-18 range
+      $('#vendor_bankaccno').on('input', function () {
+        this.value = this.value.replace(/[^0-9]/g, '');
+        if (this.value.length > 0 && this.value.length < 9) {
+          $(this).siblings('.error-text').text("Enter valid account (9-18 digits)");
+        } else {
+          $(this).siblings('.error-text').text("");
+        }
+      });
+
+      // IFSC: Force uppercase and check format
+      $('#vendor_ifsccode').on('input', function () {
+        this.value = this.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+        const ifscRegex = /^[A-Z]{4}0[A-Z0-9]{6}$/;
+        if (this.value.length > 0 && !ifscRegex.test(this.value)) {
+          $(this).siblings('.error-text').text("Invalid IFSC format");
+        } else {
+          $(this).siblings('.error-text').text("");
+        }
+      });
+
+      // Email validation
+      $('#vendor_email').on('input', function () {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (this.value.length > 0 && !emailRegex.test(this.value)) {
+          $(this).siblings('.error-text').text("Invalid email format");
+        } else {
+          $(this).siblings('.error-text').text("");
+        }
+      });
+
+      // GST: Force uppercase
+      $('#gst_input').on('input', function () {
+        this.value = this.value.toUpperCase();
+        if (this.value.length > 0 && this.value.length < 15) {
+          $('#gst_status').css('color', 'red').text("❌ Must be 15 characters");
+        } else {
+          $('#gst_status').text("");
+        }
+      });
+
+      // Password Length
+      $('#vendor_password').on('input', function () {
+        if (this.value.length > 0 && this.value.length < 8) {
+          $(this).siblings('.error-text').text("Minimum 8 characters required");
+        } else {
+          $(this).siblings('.error-text').text("");
+        }
+      });
+
+
+      // --- 2. GST Verification Logic ---
+      $('#verify_gst_btn').click(function (e) {
+        e.preventDefault();
+        var gstin = $('#gst_input').val().trim().toUpperCase();
+
+        if (gstin.length != 15) {
+          $('#gst_status').css('color', 'red').text("❌ Enter 15 characters");
+          return;
+        }
+
+        $('#gst_status').css('color', 'blue').text("⏳ Verifying...");
+
+        $.ajax({
+          url: "{% url 'vendor_registration' %}",
+          type: "POST",
+          data: {
+            'gstin': gstin,
+            'check_gst': true,
+            'csrfmiddlewaretoken': '{{ csrf_token }}'
+          },
+          success: function (response) {
+            if (response.flag === true || response.status === "Success") {
+              var data = response.data;
+              $('#gst_status').css('color', 'green').html("✅ Valid GSTIN");
+
+              if (data.lgnm) { $('#vendor_name').val(data.lgnm); }
+
+              if (data.pradr && data.pradr.addr) {
+                var a = data.pradr.addr;
+                var fullAddr = (a.bno || "") + " " + (a.st || "") + " " + (a.loc || "") + ", " + (a.dst || "") + ", " + (a.stcd || "");
+                $('#vendor_address').val(fullAddr.trim());
+              }
+              swal("Verified!", "Details fetched. You can now review or edit the fields.", "success");
+            } else {
+              $('#gst_status').css('color', 'red').text("❌ Invalid GST Number");
+              swal("Verification Failed", response.message || "Invalid GST Number", "error");
+            }
+          },
+          error: function (xhr, status, error) {
+            $('#gst_status').css('color', 'red').text("❌ Connection Error");
+            swal("Error", "Could not reach the server.", "error");
+          }
+        });
+      });
+
+      // --- 3. Final Form Submission Guard ---
+      $('#registrationForm').on('submit', function (e) {
+        let hasError = false;
+
+        if ($('#vendor_contactno').val().length !== 10) hasError = true;
+        if ($('#vendor_bankaccno').val().length < 9) hasError = true;
+        if ($('#vendor_password').val().length < 8) hasError = true;
+
+        if (hasError) {
+          e.preventDefault();
+          swal("Form Invalid", "Please fix the red errors before submitting.", "warning");
+        }
+      });
+    });
+  </script>
+
+  {% if messages %}
+  {% for message in messages %}
+  <script>
+    var m = "{{ message }}";
+    {% if message.tags == 'success' %}
+    swal("Success !", m, 'success');
+    {% elif message.tags == 'error' or message.tags == 'danger' %}
+    swal("Error !", m, 'error');
+    {% endif %}
+  </script>
+  {% endfor %}
+  {% endif %}
+
+</body>
+
+</html>

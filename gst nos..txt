@@ -1,0 +1,12 @@
+Invalid Gst Nos.
+1. 27ABCDE1234F1Z8
+2. 22AAAAA0000A1Z9
+3. 07BBBBB9999B1Z1
+
+Valid Gst Nos.
+1. 27ARBPG2111L1Z6 - pushkraj
+2. 27ALSPM5251A1Z3 - Hindustan 
+3. 27AALCC5185A1ZP - Transport
+4. 36AANCR6035Q1ZL - Rolon Seals private limited
+
+9672554d233bbec7020dbace84d21d04

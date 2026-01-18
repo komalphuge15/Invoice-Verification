@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html class="no-js" lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="x-ua-compatible" content="ie=edge" />
+  <title>Organization Registration | Invoice Verification</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <link rel="stylesheet" href="static/websiteassets/css/bootstrap-5.0.0-beta1.min.css" />
+  <link rel="stylesheet" href="static/websiteassets/css/LineIcons.2.0.css" />
+  <link rel="stylesheet" href="static/websiteassets/css/animate.css" />
+  <link rel="stylesheet" href="static/websiteassets/css/lindy-uikit.css" />
+
+  <style>
+    /* Force full screen and no scroll */
+    html,
+    body {
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    .hero-section-wrapper-5 {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .hero-style-5 {
+      flex-grow: 1;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 0 !important;
+      margin: 0 !important;
+      height: 100%;
+    }
+
+    .header-6 {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: transparent;
+    }
+
+    .register-card {
+      background: rgba(255, 255, 255, 0.98);
+      padding: 20px 40px;
+      border-radius: 20px;
+      box-shadow: 0px 15px 40px rgba(0, 0, 0, 0.15);
+      width: 100%;
+      max-width: 950px;
+      margin-top: 80px;
+    }
+
+    .card-logo {
+      text-align: center;
+      margin-bottom: 5px;
+    }
+
+    .card-logo img {
+      max-width: 150px;
+      height: auto;
+    }
+
+    .section-title {
+      margin-bottom: 10px !important;
+    }
+
+    .section-title h3 {
+      font-size: 28px;
+      font-weight: 800;
+      color: #333;
+    }
+
+    .form-input-box {
+      margin-bottom: 25px;
+      position: relative;
+    }
+
+    .form-input-box label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: #333;
+      font-size: 14px;
+    }
+
+    .form-input-box input,
+    .form-input-box select {
+      width: 100%;
+      padding: 8px 20px;
+      border: 2px solid #e2e2e2;
+      border-radius: 50px;
+      outline: none;
+      transition: 0.3s;
+      font-size: 14px;
+      background: #fff;
+    }
+
+    /* Error Message Text Styling */
+    .error-msg {
+      color: #dc3545;
+      font-size: 11px;
+      font-weight: 600;
+      margin-left: 15px;
+      display: none;
+      /* Hidden by default */
+    }
+
+    .register-btn {
+      width: 100%;
+      display: block;
+      text-align: center;
+      padding: 10px !important;
+      font-weight: 600;
+      margin-top: 5px;
+      font-size: 16px;
+    }
+
+    .already-registered {
+      text-align: center;
+      margin-top: 10px;
+      font-size: 14px;
+      color: #666;
+    }
+
+    .already-registered a {
+      color: #5856d6;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    hr {
+      margin: 10px 0;
+      opacity: 0.1;
+    }
+
+    .alert {
+      padding: 8px 15px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="preloader">
+    <div class="loader">
+      <div class="spinner">
+        <div class="spinner-container">
+          <div class="spinner-rotator">
+            <div class="spinner-left">
+              <div class="spinner-circle"></div>
+            </div>
+            <div class="spinner-right">
+              <div class="spinner-circle"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="home" class="hero-section-wrapper-5">
+    <header class="header header-6">
+      <div class="navbar-area">
+        <div class="container">
+          <div class="row align-items-center">
+            <div class="col-lg-12">
+              <nav class="navbar navbar-expand-lg">
+                <a class="navbar-brand" href="/">
+                  <img src="static/websiteassets/img/invoicelogo.png" alt="Logo" />
+                </a>
+                <div class="collapse navbar-collapse sub-menu-bar" id="navbarSupportedContent6">
+                  <ul id="nav6" class="navbar-nav ms-auto">
+                    <li class="nav-item"><a href="/">Home</a></li>
+                    <li class="nav-item"><a href="organization_registration">Organization</a></li>
+                    <li class="nav-item"><a href="vendor_registration">Vendor</a></li>
+                    <li class="nav-item"><a href="system_login">Bank</a></li>
+                    <li class="nav-item"><a href="system_login">Auditor</a></li>
+                    <li class="nav-item"><a href="system_login">Super-Admin</a></li>
+                  </ul>
+                </div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="hero-section hero-style-5 img-bg"
+      style="background-image: url('static/websiteassets/img/hero/hero-5/hero-bg.svg');">
+      <div class="container" style="margin-top:50px;">
+        <div class="row justify-content-center">
+          <div class="col-lg-12 d-flex justify-content-center">
+            <div class="register-card wow zoomIn" data-wow-delay=".2s">
+
+              <div class="card-logo">
+                <img src="static/websiteassets/img/invoicelogo.png" alt="Logo" style="margin-top:10px;">
+              </div>
+
+              <div class="section-title text-center">
+                <h3 style="margin-top:20px; margin-bottom:30px;">Organization Registration</h3>
+              </div>
+
+              {% if messages %}
+              {% for message in messages %}
+              <div
+                class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show"
+                role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+              </div>
+              {% endfor %}
+              {% endif %}
+
+              <form id="orgForm" action="" method="POST" onsubmit="return validateForm()">
+                {% csrf_token %}
+
+                <div class="row">
+                  <div class="col-md-4">
+                    <div class="form-input-box">
+                      <label>Organization Name</label>
+                      <input type="text" name="organization_name" id="nameInput" placeholder="Legal Entity Name"
+                        required>
+                      <span class="error-msg" id="nameError">Minimum 3 characters required</span>
+                    </div>
+                  </div>
+                  <div class="col-md-4">
+                    <div class="form-input-box">
+                      <label>Email Address</label>
+                      <input type="email" name="organization_email" id="emailInput" placeholder="admin@org.com"
+                        required>
+                      <span class="error-msg" id="emailError">Enter a valid email address</span>
+                    </div>
+                  </div>
+                  <div class="col-md-4">
+                    <div class="form-input-box">
+                      <label>Contact Number</label>
+                      <input type="text" name="organization_contactno" id="phoneInput" placeholder="10 Digit Number"
+                        required>
+                      <span class="error-msg" id="phoneError">Must be exactly 10 digits</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-4">
+                    <div class="form-input-box">
+                      <label>Organization Type</label>
+                      <select name="organization_type" id="typeInput" required>
+                        <option value="" disabled selected>Select Type</option>
+                        <option value="private">Private Sector</option>
+                        <option value="gov">Government</option>
+                        <option value="educational">Educational</option>
+                        <option value="other">Other</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="col-md-8">
+                    <div class="form-input-box">
+                      <label>Organization's Address</label>
+                      <input type="text" name="organization_address" id="addressInput" placeholder="Full Postal Address"
+                        required>
+                      <span class="error-msg" id="addressError">Address is required</span>
+                    </div>
+                  </div>
+                </div>
+
+                <hr>
+
+                <div class="row">
+                  <div class="col-md-6">
+                    <div class="form-input-box">
+                      <label>Username</label>
+                      <input type="text" name="organization_username" id="userInput" placeholder="Admin Username"
+                        required>
+                      <span class="error-msg" id="userError">Minimum 4 characters</span>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-input-box">
+                      <label>Password</label>
+                      <input type="password" name="organization_password" id="passInput" placeholder="Min 6 characters"
+                        required>
+                      <span class="error-msg" id="passError">Minimum 6 characters</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row justify-content-center">
+                  <div class="col-md-4">
+                    <button type="submit" class="button button-lg radius-50 register-btn">
+                      Create Account <i class="lni lni-chevron-right"></i>
+                    </button>
+                    <p class="already-registered">
+                      Already registered? <a href="system_login">Log In</a>
+                    </p>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="static/websiteassets/js/bootstrap-5.0.0-beta1.min.js"></script>
+  <script src="static/websiteassets/js/wow.min.js"></script>
+  <script src="static/websiteassets/js/main.js"></script>
+  <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+
+  <script>
+    const nameInput = document.getElementById('nameInput');
+    const emailInput = document.getElementById('emailInput');
+    const phoneInput = document.getElementById('phoneInput');
+    const userInput = document.getElementById('userInput');
+    const passInput = document.getElementById('passInput');
+    const addressInput = document.getElementById('addressInput');
+
+    // 1. PHONE NUMBER: Only numbers & Stop at 10
+    phoneInput.addEventListener('input', function (e) {
+      this.value = this.value.replace(/[^0-9]/g, ''); // Remove non-numeric
+      if (this.value.length > 10) {
+        this.value = this.value.slice(0, 10); // Hard stop at 10
+      }
+      validateField(this, this.value.length === 10, 'phoneError');
+    });
+
+    // 2. NAME: Min 3 chars
+    nameInput.addEventListener('input', function () {
+      validateField(this, this.value.trim().length >= 3, 'nameError');
+    });
+
+    // 3. EMAIL: RegEx
+    emailInput.addEventListener('input', function () {
+      const emailReg = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      validateField(this, emailReg.test(this.value), 'emailError');
+    });
+
+    // 4. USERNAME: Min 4 chars
+    userInput.addEventListener('input', function () {
+      validateField(this, this.value.trim().length >= 4, 'userError');
+    });
+
+    // 5. PASSWORD: Min 6 chars
+    passInput.addEventListener('input', function () {
+      validateField(this, this.value.length >= 6, 'passError');
+    });
+
+    // 6. ADDRESS
+    addressInput.addEventListener('input', function () {
+      validateField(this, this.value.trim().length > 5, 'addressError');
+    });
+
+    // Generic Validation UI Function
+    function validateField(inputElement, condition, errorId) {
+      const errorSpan = document.getElementById(errorId);
+      if (condition) {
+        inputElement.style.borderColor = "#28a745"; // Green
+        errorSpan.style.display = "none";
+      } else {
+        inputElement.style.borderColor = "#dc3545"; // Red
+        errorSpan.style.display = "block";
+      }
+    }
+
+    // Final check on Submit
+    function validateForm() {
+      const isPhoneValid = phoneInput.value.length === 10;
+      const isEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value);
+      const isNameValid = nameInput.value.trim().length >= 3;
+      const isPassValid = passInput.value.length >= 6;
+
+      if (!isPhoneValid || !isEmailValid || !isNameValid || !isPassValid) {
+        alert("Please correct the errors in the form before submitting.");
+        return false;
+      }
+      return true;
+    }
+  </script>
+
+  {% if messages %}
+  {% for message in messages %}
+  <script>
+    var m = "{{ message }}";
+    {% if message.tags == 'success' %}
+    swal("Success !", m, 'success');
+    {% elif message.tags == 'error' or message.tags == 'danger' %}
+    swal("Error !", m, 'error');
+    {% endif %}
+  </script>
+  {% endfor %}
+  {% endif %}
+
+</body>
+
+</html>

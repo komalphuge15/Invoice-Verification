@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>Organization Management</title>
+    <meta content="width=device-width, initial-scale=1.0, shrink-to-fit=no" name="viewport" />
+    <link rel="icon" href="static/assets/img/kaiadmin/favicon.ico" type="image/x-icon" />
+
+    <script src="static/assets/js/plugin/webfont/webfont.min.js"></script>
+    <script>
+        WebFont.load({
+            google: { families: ["Public Sans:300,400,500,600,700"] },
+            custom: {
+                families: [
+                    "Font Awesome 5 Solid",
+                    "Font Awesome 5 Regular",
+                    "Font Awesome 5 Brands",
+                    "simple-line-icons",
+                ],
+                urls: ["static/assets/css/fonts.min.css"],
+            },
+            active: function () {
+                sessionStorage.fonts = true;
+            },
+        });
+    </script>
+
+    <link rel="stylesheet" href="static/assets/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="static/assets/css/plugins.min.css" />
+    <link rel="stylesheet" href="static/assets/css/kaiadmin.min.css" />
+    <link rel="stylesheet" href="static/assets/css/demo.css" />
+
+    <style>
+        body.modal-open .sidebar,
+        body.modal-open .main-panel {
+            filter: blur(5px);
+            transition: filter 0.3s ease;
+            pointer-events: none;
+        }
+
+        .modal {
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        .modal-backdrop {
+            background-color: rgba(0, 0, 0, 0.5) !important;
+            z-index: 1040 !important;
+        }
+
+        .modal {
+            z-index: 1050 !important;
+        }
+
+        .modal-dialog-centered {
+            display: flex;
+            align-items: center;
+            min-height: calc(100% - 1rem);
+        }
+
+        .form-label {
+            font-size: 0.85rem;
+            margin-bottom: 0.4rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrapper">
+        <div class="sidebar" data-background-color="dark">
+            <div class="sidebar-logo">
+                <div class="logo-header" data-background-color="dark">
+                    <a href="dashboard" class="logo navbar-brand">
+                        <span style="font-weight: bold; font-size: 1.5rem; color: #fff; margin-left:10px;">Super Admin</span>
+                    </a>
+                    <div class="nav-toggle">
+                        <button class="btn btn-toggle toggle-sidebar"><i class="gg-menu-right"></i></button>
+                        <button class="btn btn-toggle sidenav-toggler"><i class="gg-menu-left"></i></button>
+                    </div>
+                    <button class="topbar-toggler more"><i class="gg-more-vertical-alt"></i></button>
+                </div>
+            </div>
+            <div class="sidebar-wrapper scrollbar scrollbar-inner">
+                <div class="sidebar-content">
+                    <ul class="nav nav-secondary">
+                        <li class="nav-item">
+                            <a href="{% url 'dashboard' %}">
+                                <i class="fas fa-home"></i>
+                                <p>Dashboard</p>
+                            </a>
+                        </li>
+                        <li class="nav-section">
+                            <span class="sidebar-mini-icon"><i class="fa fa-ellipsis-h"></i></span>
+                            <h4 class="text-section">Modules</h4>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{% url 'add_bank' %}">
+                                <i class="fas fa-university"></i>
+                                <p>Banks</p>
+                            </a>
+                        </li>
+                        <li class="nav-item active">
+                            <a href="{% url 'organization_list' %}">
+                                <i class="fas fa-building"></i>
+                                <p>Organizations</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{% url 'vendor_list' %}">
+                                <i class="fas fa-store"></i>
+                                <p>Vendors</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a data-bs-toggle="collapse" href="#transactions">
+                                <i class="fas fa-exchange-alt"></i>
+                                <p>Transactions</p>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-panel">
+            <div class="main-header">
+                <div class="main-header-logo">
+                    <div class="logo-header" data-background-color="dark">
+                        <div class="nav-toggle">
+                            <button class="btn btn-toggle toggle-sidebar"><i class="gg-menu-right"></i></button>
+                            <button class="btn btn-toggle sidenav-toggler"><i class="gg-menu-left"></i></button>
+                        </div>
+                        <button class="topbar-toggler more"><i class="gg-more-vertical-alt"></i></button>
+                    </div>
+                </div>
+                <nav class="navbar navbar-header navbar-header-transparent navbar-expand-lg border-bottom">
+                    <div class="container-fluid">
+                        <nav class="navbar navbar-header-left navbar-expand-lg navbar-form nav-search p-0 d-none d-lg-flex">
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <button type="submit" class="btn btn-search pe-1"><i class="fa fa-search search-icon"></i></button>
+                                </div>
+                                <input type="text" id="tableSearch" placeholder="Search organizations..." class="form-control" />
+                            </div>
+                        </nav>
+                        <ul class="navbar-nav topbar-nav ms-md-auto align-items-center">
+                            <li class="nav-item topbar-icon dropdown hidden-caret">
+                                <a class="nav-link dropdown-toggle" href="#" id="notifDropdown" role="button" data-bs-toggle="dropdown">
+                                    <i class="fa fa-bell"></i>
+                                    <span class="notification">4</span>
+                                </a>
+                            </li>
+                            <li class="nav-item topbar-user dropdown hidden-caret">
+                                <a class="dropdown-toggle profile-pic" data-bs-toggle="dropdown" href="#" aria-expanded="false">
+                                    <div class="avatar-sm">
+                                        <img src="static/assets/img/super-admin-logo.png" alt="..." class="avatar-img rounded-circle" />
+                                    </div>
+                                    <span class="profile-username">
+                                        <span class="op-7">Hi,</span>
+                                        <span class="fw-bold">Super Admin</span>
+                                    </span>
+                                </a>
+                                <ul class="dropdown-menu dropdown-user animated fadeIn">
+                                    <div class="dropdown-user-scroll scrollbar-outer">
+                                        <li>
+                                            <div class="user-box">
+                                                <div class="avatar-lg">
+                                                    <img src="static/assets/img/super-admin-logo.png" alt="image profile" class="avatar-img rounded" />
+                                                </div>
+                                                <div class="u-text">
+                                                    <h4>Super Admin</h4>
+                                                    <p class="text-muted">Super Admin Login</p>
+                                                </div>
+                                            </div>
+                                        </li>
+                                        <li>
+                                            <div class="dropdown-divider"></div>
+                                            <a class="dropdown-item" href="#">My Profile</a>
+                                            <div class="dropdown-divider"></div>
+                                            <a class="dropdown-item" href="{% url 'logout' %}">Logout</a>
+                                        </li>
+                                    </div>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+
+            <div class="container">
+                <div class="page-inner">
+                    <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row pt-2 pb-4">
+                        <div>
+                            <h3 class="fw-bold mb-3">Organization Management</h3>
+                            <h6 class="op-7 mb-2">Manage your registered corporate entities</h6>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="card card-round">
+                                <div class="card-header">
+                                    <h4 class="card-title">Organization Directory</h4>
+                                    <p class="card-category">Active registered organizations</p>
+                                </div>
+                                <div class="card-body">
+                                    <div class="table-responsive">
+                                        <table class="table table-head-bg-primary mt-4">
+                                            <thead>
+                                                <tr>
+                                                    <th>Name</th>
+                                                    <th>Type</th>
+                                                    <th>Email</th>
+                                                    <th>Contact</th>
+                                                    <th>Username</th>
+                                                    <th class="text-center">Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                {% for org in organizations %}
+                                                <tr>
+                                                    <td>{{ org.name }}</td>
+                                                    <td>{{ org.org_type }}</td>
+                                                    <td>{{ org.email }}</td>
+                                                    <td>{{ org.contact_no }}</td>
+                                                    <td>{{ org.username }}</td>
+                                                    <td class="text-center">
+                                                        <button class="btn btn-link btn-primary btn-lg"
+                                                            onclick="openEditModal('{{ org.id }}', '{{ org.name|escapejs }}', '{{ org.email|escapejs }}', '{{ org.contact_no|escapejs }}', '{{ org.org_type|escapejs }}', '{{ org.address|escapejs }}', '{{ org.username|escapejs }}')">
+                                                            <i class="fa fa-edit"></i>
+                                                        </button>
+                                                        <button class="btn btn-link btn-danger"
+                                                            onclick="confirmDelete('{{ org.id }}')">
+                                                            <i class="fa fa-times"></i>
+                                                        </button>
+                                                    </td>
+                                                </tr>
+                                                {% empty %}
+                                                <tr>
+                                                    <td colspan="6" class="text-center">No organizations registered yet.</td>
+                                                </tr>
+                                                {% endfor %}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Organization Modal -->
+    <div class="modal fade" id="addOrgModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content shadow-lg border-0">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title fw-bold">Register New Organization</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="addOrgForm" method="POST" action=""> <!-- Adjust URL as needed -->
+                    {% csrf_token %}
+                    <div class="modal-body p-4">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Name <span class="text-danger">*</span></label>
+                                <input type="text" name="name" class="form-control" placeholder="Enter Organization Name" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Type <span class="text-danger">*</span></label>
+                                <input type="text" name="org_type" class="form-control" placeholder="e.g. NGO, Private, Govt" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Email <span class="text-danger">*</span></label>
+                                <input type="email" name="email" class="form-control" placeholder="contact@org.com" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Contact No <span class="text-danger">*</span></label>
+                                <input type="text" name="contact_no" class="form-control" placeholder="Enter 10 digits" maxlength="10" required>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-bold">Address <span class="text-danger">*</span></label>
+                                <textarea name="address" class="form-control" rows="2" placeholder="Street, City, Country" required></textarea>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Username <span class="text-danger">*</span></label>
+                                <input type="text" name="username" class="form-control" placeholder="org_admin_01" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Password <span class="text-danger">*</span></label>
+                                <input type="password" name="password" class="form-control" placeholder="••••••••" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-top-0">
+                        <button type="button" class="btn btn-secondary fw-bold px-4" data-bs-dismiss="modal">Discard</button>
+                        <button type="submit" class="btn btn-primary fw-bold px-4">Save Organization</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Organization Modal -->
+    <div class="modal fade" id="editOrgModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content shadow-lg border-0">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title fw-bold">Edit Organization Details</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="editOrgForm" method="POST">
+                    {% csrf_token %}
+                    <div class="modal-body p-4">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Name</label>
+                                <input type="text" id="edit_name" name="name" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Type</label>
+                                <input type="text" id="edit_org_type" name="org_type" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Email</label>
+                                <input type="email" id="edit_email" name="email" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Contact No</label>
+                                <input type="text" id="edit_contact_no" name="contact_no" class="form-control" maxlength="10" required>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-bold">Address</label>
+                                <textarea id="edit_address" name="address" class="form-control" rows="2" required></textarea>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Username</label>
+                                <input type="text" id="edit_username" name="username" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Password (Leave blank to keep current)</label>
+                                <input type="password" name="password" class="form-control" placeholder="Update password">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-success">Update Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="static/assets/js/core/jquery-3.7.1.min.js"></script>
+    <script src="static/assets/js/core/popper.min.js"></script>
+    <script src="static/assets/js/core/bootstrap.min.js"></script>
+    <script src="static/assets/js/plugin/jquery-scrollbar/jquery.scrollbar.min.js"></script>
+    <script src="static/assets/js/kaiadmin.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        function openEditModal(id, name, email, contact, type, address, username) {
+            $('#editOrgForm').attr('action', '/organizations/edit/' + id);
+            $('#edit_name').val(name);
+            $('#edit_email').val(email);
+            $('#edit_contact_no').val(contact);
+            $('#edit_org_type').val(type);
+            $('#edit_address').val(address);
+            $('#edit_username').val(username);
+            $('#editOrgModal').modal('show');
+        }
+
+        function confirmDelete(id) {
+            Swal.fire({
+                title: 'Are you sure?',
+                text: "This organization will be permanently deleted!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Yes, delete it!'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    window.location.href = "/organizations/delete/" + id;
+                }
+            });
+        }
+
+        $(document).ready(function () {
+            // Optional: Add client-side validation if needed
+            $('#addOrgForm').on('submit', function (e) {
+                let contact = $('input[name="contact_no"]').val();
+                if (contact.length !== 10) {
+                    e.preventDefault();
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Invalid Contact',
+                        text: 'The contact number must be exactly 10 digits long.'
+                    });
+                }
+            });
+
+            {% if messages %}
+            {% for message in messages %}
+            Swal.fire({
+                icon: "{% if message.tags == 'success' %}success{% elif message.tags == 'error' %}error{% else %}warning{% endif %}",
+                title: "{{ message.tags|title }}",
+                text: "{{ message }}",
+                confirmButtonColor: '#1a2035'
+            });
+            {% endfor %}
+            {% endif %}
+
+            // Table search
+            $("#tableSearch").on("keyup", function () {
+                var value = $(this).val().toLowerCase();
+                $("table tbody tr").filter(function () {
+                    if ($(this).find("td").length > 1) {
+                        $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1);
+                    }
+                });
+
+                var visibleRows = $("table tbody tr:visible").length;
+                if (visibleRows === 0) {
+                    if ($("#no-results-row").length === 0) {
+                        $("table tbody").append('<tr id="no-results-row"><td colspan="6" class="text-center">No matching organizations found.</td></tr>');
+                    }
+                } else {
+                    $("#no-results-row").remove();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

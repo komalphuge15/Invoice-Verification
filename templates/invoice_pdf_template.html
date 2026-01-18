@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        @page {
+            size: A4 portrait;
+            margin: 1cm;
+        }
+
+        body {
+            font-family: Helvetica, Arial, sans-serif;
+            font-size: 10pt;
+            color: #2c2c2c;
+            line-height: 1.4;
+        }
+
+        .container {
+            width: 100%;
+        }
+
+        /* Header */
+        .header {
+            border-bottom: 2px solid #1a73e8;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .company-name {
+            font-size: 22pt;
+            font-weight: bold;
+            color: #1a73e8;
+        }
+
+        .invoice-title {
+            text-align: right;
+            font-size: 16pt;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        /* Info Blocks */
+        .info-table {
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .info-box {
+            width: 50%;
+            vertical-align: top;
+        }
+
+        .label {
+            font-size: 8pt;
+            color: #777;
+            text-transform: uppercase;
+            font-weight: bold;
+            margin-bottom: 3px;
+        }
+
+        .value {
+            font-size: 10pt;
+            margin-bottom: 6px;
+        }
+
+        /* Item Table */
+        .items-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        .items-table th {
+            background-color: #f2f4f7;
+            font-size: 9pt;
+            text-transform: uppercase;
+            padding: 8px;
+            border-bottom: 1px solid #ccc;
+            text-align: left;
+        }
+
+        .items-table td {
+            padding: 10px 8px;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        /* Totals */
+        .totals {
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        .totals-table {
+            width: 40%;
+            float: right;
+            border-collapse: collapse;
+        }
+
+        .totals-table td {
+            padding: 6px;
+        }
+
+        .grand-total {
+            background-color: #1a73e8;
+            color: #fff;
+            font-size: 13pt;
+            font-weight: bold;
+            text-align: right;
+            padding: 10px;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 40px;
+            font-size: 8pt;
+            color: #777;
+            border-top: 1px solid #ddd;
+            padding-top: 8px;
+            text-align: center;
+        }
+
+        .clear {
+            clear: both;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <!-- HEADER -->
+    <table class="header" width="100%">
+        <tr>
+            <td class="company-name">
+                {{ invoice.purchase_order.vendor.vendor_name }}
+            </td>
+            <td class="invoice-title">
+                TAX INVOICE
+            </td>
+        </tr>
+    </table>
+
+    <!-- BILLING INFO -->
+    <table class="info-table">
+        <tr>
+            <td class="info-box">
+                <div class="label">Bill To</div>
+                <div class="value"><strong>{{ invoice.purchase_order.organization.name }}</strong></div>
+                <div class="value">PO No: PO-00{{ invoice.purchase_order.id }}</div>
+            </td>
+
+            <td class="info-box" style="text-align:right;">
+                <div class="label">Invoice Number</div>
+                <div class="value">#{{ invoice.invoice_number }}</div>
+
+                <div class="label">Invoice Date</div>
+                <div class="value">{{ invoice.created_at|date:"d F Y" }}</div>
+            </td>
+        </tr>
+    </table>
+
+    <!-- VENDOR & BANK -->
+    <table class="info-table">
+        <tr>
+            <td class="info-box">
+                <div class="label">Vendor Details</div>
+                <div class="value">{{ invoice.purchase_order.vendor.vendor_name }}</div>
+            </td>
+            <td class="info-box">
+                <div class="label">Bank for Payment</div>
+                <div class="value">{{ invoice.purchase_order.bank.bank_name }}</div>
+            </td>
+        </tr>
+    </table>
+
+    <!-- ITEMS -->
+    <table class="items-table">
+        <thead>
+            <tr>
+                <th>Description</th>
+                <th style="text-align:right;">Amount (INR)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>
+                    <strong>{{ invoice.equipment_name }}</strong><br>
+                    <span style="font-size:8pt;color:#666;">
+                        Supplied as per approved purchase order
+                    </span>
+                </td>
+                <td style="text-align:right;">
+                    Rs {{ invoice.equipment_price }}
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- TOTALS -->
+    <div class="totals">
+        <table class="totals-table">
+            <tr>
+                <td>Subtotal</td>
+                <td style="text-align:right;">Rs {{ invoice.equipment_price }}</td>
+            </tr>
+            <tr>
+                <td>GST (0%)</td>
+                <td style="text-align:right;">Rs 0.00</td>
+            </tr>
+            <tr>
+                <td colspan="2" class="grand-total">
+                    GRAND TOTAL: Rs {{ invoice.equipment_price }}
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="clear"></div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        This is a system-generated invoice and does not require a signature.<br>
+        Generated for audit, bank verification, and compliance purposes.
+    </div>
+
+</div>
+</body>
+</html>

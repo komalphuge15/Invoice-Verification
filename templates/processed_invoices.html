@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>Vendor - Processed Invoices</title>
+    <meta content="width=device-width, initial-scale=1.0, shrink-to-fit=no" name="viewport" />
+    <link rel="icon" href="/static/assets/img/kaiadmin/favicon.ico" type="image/x-icon" />
+
+    <script src="/static/assets/js/plugin/webfont/webfont.min.js"></script>
+    <script>
+        WebFont.load({
+            google: { families: ["Public Sans:300,400,500,600,700"] },
+            custom: {
+                families: ["Font Awesome 5 Solid", "Font Awesome 5 Regular", "Font Awesome 5 Brands", "simple-line-icons"],
+                urls: ["/static/assets/css/fonts.min.css"],
+            },
+            active: function () { sessionStorage.fonts = true; },
+        });
+    </script>
+
+    <link rel="stylesheet" href="/static/assets/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/static/assets/css/plugins.min.css" />
+    <link rel="stylesheet" href="/static/assets/css/kaiadmin.min.css" />
+</head>
+
+<body>
+    <div class="wrapper">
+        <div class="sidebar" data-background-color="dark">
+            <div class="sidebar-logo">
+                <div class="logo-header" data-background-color="dark">
+                    <a href="{% url 'vendor_dashboard' %}" class="logo navbar-brand">
+                        <span style="font-weight: bold; font-size: 1.5rem; color: #fff; margin-left:10px;">Vendor</span>
+                    </a>
+                    <div class="nav-toggle">
+                        <button class="btn btn-toggle toggle-sidebar"><i class="gg-menu-right"></i></button>
+                        <button class="btn btn-toggle sidenav-toggler"><i class="gg-menu-left"></i></button>
+                    </div>
+                    <button class="topbar-toggler more">
+                        <i class="gg-more-vertical-alt"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="sidebar-wrapper scrollbar scrollbar-inner">
+                <div class="sidebar-content">
+                    <ul class="nav nav-secondary">
+                        <li class="nav-item">
+                            <a href="{% url 'vendor_dashboard' %}">
+                                <i class="fas fa-home"></i>
+                                <p>Dashboard</p>
+                            </a>
+                        </li>
+                        <li class="nav-section">
+                            <span class="sidebar-mini-icon"><i class="fa fa-ellipsis-h"></i></span>
+                            <h4 class="text-section">Modules</h4>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{% url 'manage_invoices' %}">
+                                <i class="fas fa-file-invoice-dollar"></i>
+                                <p>Create Invoices</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{% url 'pending_invoices' %}">
+                                <i class="fas fa-clock"></i>
+                                <p>Pending Invoices</p>
+                            </a>
+                        </li>
+                        <li class="nav-item active">
+                            <a href="{% url 'processed_invoices' %}">
+                                <i class="fas fa-tasks"></i>
+                                <p>Accepted/Rejected Invoices</p>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-panel">
+            <div class="main-header">
+                <div class="main-header-logo">
+                    <div class="logo-header" data-background-color="dark">
+                        <div class="nav-toggle">
+                            <button class="btn btn-toggle toggle-sidebar"><i class="gg-menu-right"></i></button>
+                            <button class="btn btn-toggle sidenav-toggler"><i class="gg-menu-left"></i></button>
+                        </div>
+                        <button class="topbar-toggler more"><i class="gg-more-vertical-alt"></i></button>
+                    </div>
+                </div>
+                <nav class="navbar navbar-header navbar-header-transparent navbar-expand-lg border-bottom">
+                    <div class="container-fluid">
+                        <nav class="navbar navbar-header-left navbar-expand-lg navbar-form nav-search p-0 d-none d-lg-flex">
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <button type="submit" class="btn btn-search pe-1"><i class="fa fa-search search-icon"></i></button>
+                                </div>
+                                <input type="text" id="tableSearch" placeholder="Search history..." class="form-control" />
+                            </div>
+                        </nav>
+
+                        <ul class="navbar-nav topbar-nav ms-md-auto align-items-center">
+                            <li class="nav-item topbar-icon dropdown hidden-caret">
+                                <a class="nav-link dropdown-toggle" href="#" id="notifDropdown" role="button" data-bs-toggle="dropdown">
+                                    <i class="fa fa-bell"></i>
+                                    <span class="notification">4</span>
+                                </a>
+                            </li>
+                            <li class="nav-item topbar-user dropdown hidden-caret">
+                                <a class="dropdown-toggle profile-pic" data-bs-toggle="dropdown" href="#">
+                                    <div class="avatar-sm">
+                                        <img src="/static/assets/img/super-admin-logo.png" alt="..." class="avatar-img rounded-circle" />
+                                    </div>
+                                    <span class="profile-username">
+                                        <span class="op-7">Hi,</span>
+                                        <span class="fw-bold">Vendor</span>
+                                    </span>
+                                </a>
+                                <ul class="dropdown-menu dropdown-user animated fadeIn">
+                                    <div class="dropdown-user-scroll scrollbar-outer">
+                                        <li>
+                                            <div class="user-box">
+                                                <div class="avatar-lg">
+                                                    <img src="/static/assets/img/super-admin-logo.png" alt="image profile" class="avatar-img rounded" />
+                                                </div>
+                                                <div class="u-text">
+                                                    <h4>Vendor Admin</h4>
+                                                    <p class="text-muted">Vendor Login</p>
+                                                </div>
+                                            </div>
+                                        </li>
+                                        <li>
+                                            <div class="dropdown-divider"></div>
+                                            <a class="dropdown-item" href="#">My Profile</a>
+                                            <div class="dropdown-divider"></div>
+                                            <a class="dropdown-item" href="{% url 'logout' %}">Logout</a>
+                                        </li>
+                                    </div>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+
+            <div class="container">
+                <div class="page-inner">
+                    <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row pt-2 pb-4">
+                        <div>
+                            <h3 class="fw-bold mb-3">Invoice History</h3>
+                            <h6 class="op-7 mb-2">View all previously Accepted or Rejected procurement requests.</h6>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="card card-round">
+                                <div class="card-header">
+                                    <h4 class="card-title">Processed Orders</h4>
+                                </div>
+                                <div class="card-body">
+                                    <div class="table-responsive">
+                                        <table class="table table-head-bg-primary mt-4">
+                                            <thead>
+                                                <tr>
+                                                    <th>PO ID</th>
+                                                    <th>Organization</th>
+                                                    <th>Equipment</th>
+                                                    <th>Price</th>
+                                                    <th>Final Status</th>
+                                                    <th class="text-center">Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                {% for po in pos %}
+                                                <tr>
+                                                    <td>PO-00{{ po.id }}</td>
+                                                    <td>{{ po.organization.name }}</td>
+                                                    <td>
+                                                        {% if po.invoice %}{{ po.invoice.equipment_name }}{% else %}{{
+                                                        po.equipment_name }}{% endif %}
+                                                    </td>
+                                                    <td>
+                                                        <strong>
+                                                            {% if po.invoice %}
+                                                            ₹{{ po.invoice.equipment_price }}
+                                                            <small class="text-muted"
+                                                                style="display:block; font-size: 10px;">(Updated)</small>
+                                                            {% else %}
+                                                            ₹{{ po.equipment_price }}
+                                                            {% endif %}
+                                                        </strong>
+                                                    </td>
+                                                    <td>
+                                                        {% if po.invoice.status == 'Accepted' %}
+                                                            <span class="badge badge-success">Accepted</span>
+                                                        {% else %}
+                                                            <span class="badge badge-danger">Rejected</span>
+                                                        {% endif %}
+                                                    </td>
+                                                    <td class="text-center">
+                                                        <div class="form-button-action">
+                                                            <a href="{% url 'download_invoice' po.invoice.id %}" class="btn btn-link btn-primary btn-lg" title="Download PDF">
+                                                                <i class="fa fa-file-pdf"></i> Download
+                                                            </a>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                                {% empty %}
+                                                <tr>
+                                                    <td colspan="6" class="text-center">No processed records found.</td>
+                                                </tr>
+                                                {% endfor %}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/assets/js/core/jquery-3.7.1.min.js"></script>
+    <script src="/static/assets/js/core/popper.min.js"></script>
+    <script src="/static/assets/js/core/bootstrap.min.js"></script>
+    <script src="/static/assets/js/plugin/jquery-scrollbar/jquery.scrollbar.min.js"></script>
+    <script src="/static/assets/js/kaiadmin.min.js"></script>
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+
+    {% if messages %}
+    {% for message in messages %}
+    <script>
+        swal("Notification", "{{ message }}", "{% if message.tags == 'error' %}error{% else %}success{% endif %}");
+    </script>
+    {% endfor %}
+    {% endif %}
+
+    <script>
+        $(document).ready(function () {
+            $("#tableSearch").on("keyup", function () {
+                var value = $(this).val().toLowerCase();
+                $("table tbody tr").filter(function () {
+                    if ($(this).find("td").length > 1) {
+                        $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

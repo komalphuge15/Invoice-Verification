@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+@page { size: A4; margin: 1.2cm; }
+
+body {
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 11px;
+    color: #000;
+    margin: 0;
+    line-height: 1.3;
+}
+
+.clearfix::after { content: ""; display: table; clear: both; }
+.text-right { text-align: right; }
+.bold { font-weight: bold; }
+
+/* Header */
+.header {
+    margin-bottom: 20px;
+}
+.company-info {
+    float: left;
+    width: 45%;
+}
+.po-info {
+    float: right;
+    width: 50%;
+    text-align: right;
+}
+.po-title {
+    font-size: 22px;
+    font-weight: bold;
+    margin: 0 0 5px 0;
+    color: #000;
+}
+
+/* Vendor & Ship To */
+.vendor-ship {
+    margin: 20px 0;
+}
+.vendor-ship-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.vendor-ship-table td {
+    vertical-align: top;
+    padding: 4px 0;
+}
+.vendor-title, .ship-title {
+    font-size: 12px;
+    font-weight: bold;
+    background: #57b0fe;
+    padding: 4px 8px;
+    border-bottom: 1px solid #000;
+}
+
+/* Requisitioner, Ship Via, F.O.B., Terms */
+.details-row {
+    margin: 15px 0;
+}
+.details-row table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.details-row th, .details-row td {
+    border: 1px solid #000;
+    padding: 6px 8px;
+    font-size: 10px;
+}
+.details-row th {
+    background: #57b0fe;
+    text-align: left;
+}
+
+/* Items Table */
+.items-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+.items-table th {
+    background: #57b0fe;
+    color: #000;
+    font-weight: bold;
+    padding: 6px 8px;
+    font-size: 11px;
+    border: 1px solid #000;
+}
+.items-table td {
+    padding: 6px 8px;
+    border: 1px solid #000;
+    font-size: 11px;
+}
+.items-table .text-right { text-align: right; }
+
+/* Totals */
+.totals {
+    width: 260px;
+    float: right;
+    margin-top: 20px;
+}
+.total-row {
+    border-bottom: 1px solid #000;
+    padding: 6px 0;
+}
+.grand-total {
+    font-weight: bold;
+    font-size: 13px;
+    padding: 8px 0;
+}
+
+/* Comments */
+.comments {
+    margin-top: 20px;
+    border: 1px solid #000;
+    padding: 8px;
+    min-height: 60px;
+    font-size: 11px;
+}
+
+/* Footer */
+.footer-note {
+    margin-top: 30px;
+    font-size: 10px;
+    color: #444;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header clearfix">
+    <div class="company-info">
+        <h2 style="margin:0; font-size:18px;">{{ po.organization.name }}</h2>
+        <p style="margin:4px 0;">
+            {{ po.organization.address|linebreaksbr }}<br>
+            Phone: {{ po.organization.contact_no }}<br>
+            Email: {{ po.organization.email }}
+        </p>
+    </div>
+
+    <div class="po-info">
+        <h1 class="po-title">PURCHASE ORDER</h1>
+        <p><strong>DATE:</strong> {{ po.created_at|date:"d/m/Y" }}</p>
+        <p><strong>PO #:</strong> {{ po.id|stringformat:"06d" }}</p>
+    </div>
+</div>
+
+<!-- VENDOR & SHIP TO -->
+<table class="vendor-ship-table">
+<tr>
+    <td style="width:50%;">
+        <div class="vendor-title">VENDOR</div>
+        <p class="bold">{{ po.vendor.vendor_name }}</p>
+        <p>{{ po.vendor.vendor_address|linebreaksbr }}</p>
+        <p>Phone: {{ po.vendor.vendor_contactno }}</p>
+        <p>Email: {{ po.vendor.vendor_email }}</p>
+        <p>GSTIN: {{ po.vendor.vendor_gstno }}</p>
+    </td>
+    <td style="width:50%;">
+        <div class="ship-title">SHIP TO</div>
+        <p class="bold">{{ po.organization.name }}</p>
+        <p>{{ po.organization.address|linebreaksbr }}</p>
+        <p>Phone: {{ po.organization.contact_no }}</p>
+    </td>
+</tr>
+</table>
+
+<!-- REQUISITIONER, SHIP VIA, F.O.B., TERMS -->
+<div class="details-row">
+<table>
+<tr>
+    <th style="width:25%;">REQUISITIONER</th>
+    <th style="width:25%;">SHIP VIA</th>
+    <th style="width:25%;">F.O.B.</th>
+    <th style="width:25%;">SHIPPING TERMS</th>
+</tr>
+<tr>
+    <td>{{ po.organization.name }}</td>
+    <td>-</td>
+    <td>-</td>
+    <td>Net 30 Days</td>
+</tr>
+</table>
+</div>
+
+<!-- ITEMS TABLE -->
+<table class="items-table">
+<thead>
+<tr>
+    <th style="width:12%;">ITEM #</th>
+    <th style="width:48%;">DESCRIPTION</th>
+    <th style="width:15%;" class="text-right">QTY</th>
+    <th style="width:15%;" class="text-right">UNIT PRICE</th>
+    <th style="width:10%;" class="text-right">TOTAL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+    <td>1</td>
+    <td class="bold">{{ po.equipment_name }}</td>
+    <td class="text-right">1</td>
+    <td class="text-right">Rs {{ po.equipment_price|floatformat:2 }}</td>
+    <td class="text-right bold">Rs {{ po.equipment_price|floatformat:2 }}</td>
+</tr>
+<tr>
+    <td colspan="5" style="height:80px; vertical-align:top; padding:4px;">
+        <!-- Empty rows for spacing like in the original -->
+    </td>
+</tr>
+</tbody>
+</table>
+
+<!-- TOTALS -->
+<div class="totals">
+    <div class="total-row clearfix">
+        <span>SUBTOTAL</span>
+        <span class="text-right bold">Rs {{ po.equipment_price|floatformat:2 }}</span>
+    </div>
+    <div class="total-row clearfix">
+        <span>TAX</span>
+        <span class="text-right">Rs 0.00</span>
+    </div>
+    <div class="total-row clearfix">
+        <span>OTHER</span>
+        <span class="text-right">Rs 0.00</span>
+    </div>
+    <div class="grand-total clearfix">
+        <span>TOTAL</span>
+        <span class="text-right">Rs {{ po.equipment_price|floatformat:2 }}</span>
+    </div>
+</div>
+
+<!-- COMMENTS -->
+<div class="comments">
+    <strong>Comments or Special Instructions:</strong><br>
+    Kindly quote PO number on all invoices.<br>
+    Goods supplied must comply with specifications.
+</div>
+
+<!-- FOOTER NOTE -->
+<div class="footer-note">
+    If you have any questions about this purchase order, please contact:<br>
+    {{ po.organization.name }} | Phone: {{ po.organization.contact_no }} | Email: {{ po.organization.email }}
+</div>
+
+</body>
+</html>

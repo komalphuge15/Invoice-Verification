@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>Vendor Management</title>
+    <meta content="width=device-width, initial-scale=1.0, shrink-to-fit=no" name="viewport" />
+    <link rel="icon" href="static/assets/img/kaiadmin/favicon.ico" type="image/x-icon" />
+
+    <script src="static/assets/js/plugin/webfont/webfont.min.js"></script>
+    <script>
+        WebFont.load({
+            google: { families: ["Public Sans:300,400,500,600,700"] },
+            custom: {
+                families: [
+                    "Font Awesome 5 Solid",
+                    "Font Awesome 5 Regular",
+                    "Font Awesome 5 Brands",
+                    "simple-line-icons",
+                ],
+                urls: ["static/assets/css/fonts.min.css"],
+            },
+            active: function () {
+                sessionStorage.fonts = true;
+            },
+        });
+    </script>
+
+    <link rel="stylesheet" href="static/assets/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="static/assets/css/plugins.min.css" />
+    <link rel="stylesheet" href="static/assets/css/kaiadmin.min.css" />
+    <link rel="stylesheet" href="static/assets/css/demo.css" />
+
+    <style>
+        body.modal-open .sidebar,
+        body.modal-open .main-panel {
+            filter: blur(5px);
+            transition: filter 0.3s ease;
+            pointer-events: none;
+        }
+
+        .modal {
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        .modal-backdrop {
+            background-color: rgba(0, 0, 0, 0.5) !important;
+            z-index: 1040 !important;
+        }
+
+        .modal {
+            z-index: 1050 !important;
+        }
+
+        .modal-dialog-centered {
+            display: flex;
+            align-items: center;
+            min-height: calc(100% - 1rem);
+        }
+
+        .form-label {
+            font-size: 0.85rem;
+            margin-bottom: 0.4rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrapper">
+        <div class="sidebar" data-background-color="dark">
+            <div class="sidebar-logo">
+                <div class="logo-header" data-background-color="dark">
+                    <a href="dashboard" class="logo navbar-brand">
+                        <span style="font-weight: bold; font-size: 1.5rem; color: #fff; margin-left:10px;">Super Admin</span>
+                    </a>
+                    <div class="nav-toggle">
+                        <button class="btn btn-toggle toggle-sidebar"><i class="gg-menu-right"></i></button>
+                        <button class="btn btn-toggle sidenav-toggler"><i class="gg-menu-left"></i></button>
+                    </div>
+                    <button class="topbar-toggler more"><i class="gg-more-vertical-alt"></i></button>
+                </div>
+            </div>
+            <div class="sidebar-wrapper scrollbar scrollbar-inner">
+                <div class="sidebar-content">
+                    <ul class="nav nav-secondary">
+                        <li class="nav-item">
+                            <a href="{% url 'dashboard' %}">
+                                <i class="fas fa-home"></i>
+                                <p>Dashboard</p>
+                            </a>
+                        </li>
+                        <li class="nav-section">
+                            <span class="sidebar-mini-icon"><i class="fa fa-ellipsis-h"></i></span>
+                            <h4 class="text-section">Modules</h4>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{% url 'add_bank' %}">
+                                <i class="fas fa-university"></i>
+                                <p>Banks</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{% url 'organization_list' %}">
+                                <i class="fas fa-building"></i>
+                                <p>Organizations</p>
+                            </a>
+                        </li>
+                        <li class="nav-item active">
+                            <a href="/vendors/">
+                                <i class="fas fa-store"></i>
+                                <p>Vendors</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a data-bs-toggle="collapse" href="#transactions">
+                                <i class="fas fa-exchange-alt"></i>
+                                <p>Transactions</p>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-panel">
+            <div class="main-header">
+                <div class="main-header-logo">
+                    <div class="logo-header" data-background-color="dark">
+                        <div class="nav-toggle">
+                            <button class="btn btn-toggle toggle-sidebar"><i class="gg-menu-right"></i></button>
+                            <button class="btn btn-toggle sidenav-toggler"><i class="gg-menu-left"></i></button>
+                        </div>
+                        <button class="topbar-toggler more"><i class="gg-more-vertical-alt"></i></button>
+                    </div>
+                </div>
+                <nav class="navbar navbar-header navbar-header-transparent navbar-expand-lg border-bottom">
+                    <div class="container-fluid">
+                        <nav class="navbar navbar-header-left navbar-expand-lg navbar-form nav-search p-0 d-none d-lg-flex">
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <button type="submit" class="btn btn-search pe-1"><i class="fa fa-search search-icon"></i></button>
+                                </div>
+                                <input type="text" id="tableSearch" placeholder="Search vendors..." class="form-control" />
+                            </div>
+                        </nav>
+                        <ul class="navbar-nav topbar-nav ms-md-auto align-items-center">
+                            <li class="nav-item topbar-icon dropdown hidden-caret">
+                                <a class="nav-link dropdown-toggle" href="#" id="notifDropdown" role="button" data-bs-toggle="dropdown">
+                                    <i class="fa fa-bell"></i>
+                                    <span class="notification">4</span>
+                                </a>
+                            </li>
+                            <li class="nav-item topbar-user dropdown hidden-caret">
+                                <a class="dropdown-toggle profile-pic" data-bs-toggle="dropdown" href="#" aria-expanded="false">
+                                    <div class="avatar-sm">
+                                        <img src="static/assets/img/super-admin-logo.png" alt="..." class="avatar-img rounded-circle" />
+                                    </div>
+                                    <span class="profile-username">
+                                        <span class="op-7">Hi,</span>
+                                        <span class="fw-bold">Super Admin</span>
+                                    </span>
+                                </a>
+                                <ul class="dropdown-menu dropdown-user animated fadeIn">
+                                    <div class="dropdown-user-scroll scrollbar-outer">
+                                        <li>
+                                            <div class="user-box">
+                                                <div class="avatar-lg">
+                                                    <img src="static/assets/img/super-admin-logo.png" alt="image profile" class="avatar-img rounded" />
+                                                </div>
+                                                <div class="u-text">
+                                                    <h4>Super Admin</h4>
+                                                    <p class="text-muted">Super Admin Login</p>
+                                                </div>
+                                            </div>
+                                        </li>
+                                        <li>
+                                            <div class="dropdown-divider"></div>
+                                            <a class="dropdown-item" href="#">My Profile</a>
+                                            <div class="dropdown-divider"></div>
+                                            <a class="dropdown-item" href="{% url 'logout' %}">Logout</a>
+                                        </li>
+                                    </div>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+
+            <div class="container">
+                <div class="page-inner">
+                    <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row pt-2 pb-4">
+                        <div>
+                            <h3 class="fw-bold mb-3">Vendor Management</h3>
+                            <h6 class="op-7 mb-2">Maintain records of suppliers and service providers</h6>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="card card-round">
+                                <div class="card-header">
+                                    <h4 class="card-title">Vendor Directory</h4>
+                                    <p class="card-category">Active registered vendors</p>
+                                </div>
+                                <div class="card-body">
+                                    <div class="table-responsive">
+                                        <table class="table table-head-bg-primary mt-4">
+                                            <thead>
+                                                <tr>
+                                                    <th>Vendor Name</th>
+                                                    <th>GST No</th>
+                                                    <th>Contact</th>
+                                                    <th>Bank Account</th>
+                                                    <th>IFSC</th>
+                                                    <th class="text-center">Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                {% for vendor in vendors %}
+                                                <tr>
+                                                    <td>{{ vendor.vendor_name }}</td>
+                                                    <td><span class="badge badge-info">{{ vendor.vendor_gstno }}</span></td>
+                                                    <td>{{ vendor.vendor_contactno }}</td>
+                                                    <td>{{ vendor.vendor_bankaccno }}</td>
+                                                    <td>{{ vendor.vendor_ifsccode }}</td>
+                                                    <td class="text-center">
+                                                        <button class="btn btn-link btn-primary btn-lg"
+                                                            onclick="openEditModal('{{ vendor.id }}', '{{ vendor.vendor_name|escapejs }}', '{{ vendor.vendor_email|escapejs }}', '{{ vendor.vendor_contactno|escapejs }}', '{{ vendor.vendor_gstno|escapejs }}', '{{ vendor.vendor_bankaccno|escapejs }}', '{{ vendor.vendor_ifsccode|escapejs }}', '{{ vendor.vendor_address|escapejs }}', '{{ vendor.vendor_username|escapejs }}')">
+                                                            <i class="fa fa-edit"></i>
+                                                        </button>
+                                                        <button class="btn btn-link btn-danger"
+                                                            onclick="confirmDelete('{{ vendor.id }}')">
+                                                            <i class="fa fa-times"></i>
+                                                        </button>
+                                                    </td>
+                                                </tr>
+                                                {% empty %}
+                                                <tr>
+                                                    <td colspan="6" class="text-center">No vendors registered yet.</td>
+                                                </tr>
+                                                {% endfor %}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Vendor Modal -->
+    <div class="modal fade" id="addVendorModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content shadow-lg border-0">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title fw-bold">Register New Vendor</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="addVendorForm" method="POST" action=""> <!-- Adjust URL as needed -->
+                    {% csrf_token %}
+                    <div class="modal-body p-4">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Vendor Name <span class="text-danger">*</span></label>
+                                <input type="text" name="vendor_name" class="form-control" placeholder="Enter Vendor Name" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">GST Number <span class="text-danger">*</span></label>
+                                <input type="text" name="vendor_gstno" class="form-control" placeholder="22AAAAA0000A1Z5" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Email <span class="text-danger">*</span></label>
+                                <input type="email" name="vendor_email" class="form-control" placeholder="vendor@company.com" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Contact No <span class="text-danger">*</span></label>
+                                <input type="text" name="vendor_contactno" class="form-control" placeholder="Enter 10 digits" maxlength="10" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Bank Account No <span class="text-danger">*</span></label>
+                                <input type="text" name="vendor_bankaccno" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">IFSC Code <span class="text-danger">*</span></label>
+                                <input type="text" name="vendor_ifsccode" class="form-control" placeholder="SBIN0001234" required>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-bold">Office Address <span class="text-danger">*</span></label>
+                                <textarea name="vendor_address" class="form-control" rows="2" placeholder="Street, City, Country" required></textarea>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Login Username <span class="text-danger">*</span></label>
+                                <input type="text" name="vendor_username" class="form-control" placeholder="vendor_admin_01" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Login Password <span class="text-danger">*</span></label>
+                                <input type="password" name="vendor_password" class="form-control" placeholder="••••••••" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-top-0">
+                        <button type="button" class="btn btn-secondary fw-bold px-4" data-bs-dismiss="modal">Discard</button>
+                        <button type="submit" class="btn btn-primary fw-bold px-4">Save Vendor</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Vendor Modal -->
+    <div class="modal fade" id="editVendorModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content shadow-lg border-0">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title fw-bold">Edit Vendor Details</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="editVendorForm" method="POST">
+                    {% csrf_token %}
+                    <div class="modal-body p-4">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Vendor Name</label>
+                                <input type="text" id="edit_vendor_name" name="vendor_name" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">GST Number</label>
+                                <input type="text" id="edit_vendor_gstno" name="vendor_gstno" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Email</label>
+                                <input type="email" id="edit_vendor_email" name="vendor_email" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Contact No</label>
+                                <input type="text" id="edit_vendor_contactno" name="vendor_contactno" class="form-control" maxlength="10" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Bank Account No</label>
+                                <input type="text" id="edit_vendor_bankaccno" name="vendor_bankaccno" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">IFSC Code</label>
+                                <input type="text" id="edit_vendor_ifsccode" name="vendor_ifsccode" class="form-control" required>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-bold">Office Address</label>
+                                <textarea id="edit_vendor_address" name="vendor_address" class="form-control" rows="2" required></textarea>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Username</label>
+                                <input type="text" id="edit_vendor_username" name="vendor_username" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Password (Leave blank to keep current)</label>
+                                <input type="password" name="vendor_password" class="form-control" placeholder="Update password">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-success">Update Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="static/assets/js/core/jquery-3.7.1.min.js"></script>
+    <script src="static/assets/js/core/popper.min.js"></script>
+    <script src="static/assets/js/core/bootstrap.min.js"></script>
+    <script src="static/assets/js/plugin/jquery-scrollbar/jquery.scrollbar.min.js"></script>
+    <script src="static/assets/js/kaiadmin.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        function openEditModal(id, name, email, contact, gst, bankacc, ifsc, address, username) {
+            $('#editVendorForm').attr('action', '/vendors/edit/' + id);
+            $('#edit_vendor_name').val(name);
+            $('#edit_vendor_email').val(email);
+            $('#edit_vendor_contactno').val(contact);
+            $('#edit_vendor_gstno').val(gst);
+            $('#edit_vendor_bankaccno').val(bankacc);
+            $('#edit_vendor_ifsccode').val(ifsc);
+            $('#edit_vendor_address').val(address);
+            $('#edit_vendor_username').val(username);
+            $('#editVendorModal').modal('show');
+        }
+
+        function confirmDelete(id) {
+            Swal.fire({
+                title: 'Are you sure?',
+                text: "This vendor record will be permanently deleted!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Yes, delete it!'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    window.location.href = "/vendors/delete/" + id;
+                }
+            });
+        }
+
+        $(document).ready(function () {
+            // Optional: Basic client-side validation for add form
+            $('#addVendorForm').on('submit', function (e) {
+                let contact = $('input[name="vendor_contactno"]').val();
+                if (contact.length !== 10) {
+                    e.preventDefault();
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Invalid Contact',
+                        text: 'The contact number must be exactly 10 digits long.'
+                    });
+                }
+            });
+
+            {% if messages %}
+            {% for message in messages %}
+            Swal.fire({
+                icon: "{% if message.tags == 'success' %}success{% elif message.tags == 'error' %}error{% else %}warning{% endif %}",
+                title: "{{ message.tags|title }}",
+                text: "{{ message }}",
+                confirmButtonColor: '#1a2035'
+            });
+            {% endfor %}
+            {% endif %}
+
+            // Table search functionality
+            $("#tableSearch").on("keyup", function () {
+                var value = $(this).val().toLowerCase();
+                $("table tbody tr").filter(function () {
+                    if ($(this).find("td").length > 1) {
+                        $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1);
+                    }
+                });
+
+                var visibleRows = $("table tbody tr:visible").length;
+                if (visibleRows === 0) {
+                    if ($("#no-results-row").length === 0) {
+                        $("table tbody").append('<tr id="no-results-row"><td colspan="6" class="text-center">No matching vendors found.</td></tr>');
+                    }
+                } else {
+                    $("#no-results-row").remove();
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
